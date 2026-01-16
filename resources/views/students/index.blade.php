@@ -25,8 +25,8 @@
                     <td>{{ $student['course'] }}</td>
                     <td>{{ $student['yearLevel'] }}</td>
                     <td>
-                        <button class=""><a href="/students/show">View</a></button>
-                        <button class=""><a href="/students/edit">Edit</a></button>
+                        <button class=""><a href="/students/{{ $student['id'] }}">View</a></button>
+                        <button class=""><a href="/students/{{ $student['id'] }}/edit">Edit</a></button>
                     </td>
                 </tr>
             @endforeach

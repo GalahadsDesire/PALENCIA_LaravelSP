@@ -11,24 +11,24 @@
                 <form>
                     <div class="mb-3">
                         <label for="studentId" class="form-label">ID</label>
-                        <input type="text" class="form-control" id="studentId" placeholder="Enter student ID" required>
+                        <input type="text" class="form-control" id="studentId" placeholder="Enter student ID" value="{{ $student['id'] }}" required>
                     </div>
                     <div class="mb-3">
                         <label for="studentName" class="form-label">Name</label>
-                        <input type="text" class="form-control" id="studentName" placeholder="Enter full name" required>
+                        <input type="text" class="form-control" id="studentName" placeholder="Enter full name" value="{{ $student['name'] }}" required>
                     </div>
                     <div class="mb-3">
                         <label for="studentCourse" class="form-label">Course</label>
-                        <input type="text" class="form-control" id="studentCourse" placeholder="Enter course" required>
+                        <input type="text" class="form-control" id="studentCourse" placeholder="Enter course" value="{{ $student['course'] }}" required>
                     </div>
                     <div class="mb-3">
                         <label for="yearLevel" class="form-label">Year Level</label>
                         <select class="form-select" id="yearLevel" required>
                             <option selected disabled>Select year level</option>
-                            <option value="1">1st Year</option>
-                            <option value="2">2nd Year</option>
-                            <option value="3">3rd Year</option>
-                            <option value="4">4th Year</option>
+                            <option value="1" @if($student['yearLevel'] === '1st Year') selected @endif>1st Year</option>
+                            <option value="2" @if($student['yearLevel'] === '2nd Year') selected @endif>2nd Year</option>
+                            <option value="3" @if($student['yearLevel'] === '3rd Year') selected @endif>3rd Year</option>
+                            <option value="4" @if($student['yearLevel'] === '4th Year') selected @endif>4th Year</option>
                         </select>
                     </div>
                 </form>

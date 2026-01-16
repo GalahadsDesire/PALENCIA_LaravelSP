@@ -34,3 +34,43 @@ Route::get('/students', function () {
 Route::get('/students/create', function () {
     return view('students.create');
 });
+
+Route::get('/students/{id}', function ($id) {
+    $students = [
+        [
+            'id' => 1,
+            'name' => 'Ali',
+            'course' => 'IT',
+            'yearLevel' => '1st Year',
+        ],
+        [
+            'id' => 2,
+            'name' => 'Sara',
+            'course' => 'CS',
+            'yearLevel' => '2nd Year',
+        ],
+    ];
+
+    $student = collect($students)->firstWhere('id', $id);
+    return view('students.show', compact('student'));
+});
+
+Route::get('/students/{id}/edit', function ($id) {
+    $students = [
+        [
+            'id' => 1,
+            'name' => 'Ali',
+            'course' => 'IT',
+            'yearLevel' => '1st Year',
+        ],
+        [
+            'id' => 2,
+            'name' => 'Sara',
+            'course' => 'CS',
+            'yearLevel' => '2nd Year',
+        ],
+    ];
+
+    $student = collect($students)->firstWhere('id', $id);
+    return view('students.edit', compact('student'));
+});
